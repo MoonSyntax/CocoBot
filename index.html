@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CocoBot - Coconut Disease Diagnosis</title>
+    <style>
+        :root {
+    --primary-color: #4CAF50;
+    --secondary-color: #388E3C;
+    --accent-color: #8BC34A;
+    --dark-color: #1B5E20;
+    --text-color: #333;
+    --light-color: #F1F8E9;
+    --bot-bg: #E8F5E9;
+    --user-bg: #C8E6C9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/*
+body {
+    background-color: #f5f5f5;
+    color: var(--text-color);
+    line-height: 1.6;
+}*/
+body {
+    background-image: url('coc.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Optional: Fixes background while scrolling */
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 700px;
+    
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85); /* Slightly transparent white */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    
+}
+
+/* Rest of your existing CSS remains the same */
+
+
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.chat-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+#chat-output {
+    
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: var(--light-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.4;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bot-message {
+    background-color: var(--bot-bg);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    color: var(--text-color);
+}
+
+.user-message {
+    background-color: var(--user-bg);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    color: var(--text-color);
+}
+
+.diagnosis-message {
+    background-color: var(--accent-color);
+    color: white;
+    align-self: center;
+    text-align: center;
+    width: 90%;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10 auto;
+}
+
+.advice-message {
+    background-color: var(--primary-color);
+    color: white;
+    align-self: center;
+    text-align: center;
+    width: 90%;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px auto;
+}
+
+.input-area {
+    display: flex;
+    padding: 15px;
+    background-color: white;
+    border-top: 1px solid #eee;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    min-width: 120px;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#no-button {
+    background-color: #f44336;
+}
+
+#no-button:hover {
+    background-color: #d32f2f;
+}
+
+.typing-indicator {
+    display: inline-block;
+    padding: 12px 16px;
+    background-color: var(--bot-bg);
+    border-radius: 18px;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.typing-indicator span {
+    height: 10px;
+    width: 10px;
+    background-color: #666;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 2px;
+    opacity: 0.4;
+}
+
+.typing-indicator span:nth-child(1) {
+    animation: typing 1s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation: typing 1s infinite 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation: typing 1s infinite 0.4s;
+}
+
+
+@keyframes typing {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+.restart-btn {
+    background-color: var(--dark-color);
+    display: block;
+    margin: 20px auto;
+    width: 200px;
+}
+
+.restart-btn:hover {
+    background-color: #0d3b13;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    
+    #chat-output {
+        height: 60vh;
+        padding: 15px;
+    }
+    
+    .message {
+        max-width: 90%;
+    }
+    
+    button {
+        padding: 10px 15px;
+        min-width: 100px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌴CocoBot</h1>
+            <p class="subtitle">Coconut Disease Diagnosis Expert System</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chat-output">
+                <!-- Messages will appear here -->
+            </div>
+            
+            <div class="input-area">
+                <form id="answerForm">
+                    <input type="hidden" id="symptom-input" name="symptom" value="">
+                    <div class="btn-group">
+                        <button id="yes-button" type="button" name="response" value="yes" disabled>Yes</button>
+                        <button id="no-button" type="button" name="response" value="no" disabled>No</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const chatOutput = document.getElementById('chat-output');
+    const yesButton = document.getElementById('yes-button');
+    const noButton = document.getElementById('no-button');
+    let currentSymptom = '';
+    
+    // Use this base URL - works better than localhost
+    const baseUrl = 'http://127.0.0.1:5000';
+    
+    // Initial welcome message
+    addBotMessage("Welcome to CocoBot! Let's diagnose your coconut tree's health.");
+    
+    // Fetch first question
+    fetchQuestion();
+    
+    // Button event handlers
+    yesButton.addEventListener('click', () => sendResponse('yes'));
+    noButton.addEventListener('click', () => sendResponse('no'));
+
+    function fetchQuestion() {
+        showTypingIndicator();
+        disableButtons();
+        
+        fetch(`${baseUrl}/`, {
+            mode: 'cors',
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            hideTypingIndicator();
+            if (data.error) {
+                throw new Error(data.error);
+            }
+            currentSymptom = data.symptom || data.question;
+            // Improve symptom display by replacing underscores
+            const displaySymptom = currentSymptom.replace(/_/g, ' ');
+            addBotMessage(`Do you observe: ${displaySymptom}?`);
+            enableButtons();
+        })
+        .catch(error => {
+            hideTypingIndicator();
+            addBotMessage("Error connecting to the server. Please:");
+            addBotMessage("1. Make sure the Prolog server is running");
+            addBotMessage("2. Refresh the page and try again");
+            console.error('Fetch error:', error);
+        });
+    }
+
+    // Modified from your working RPS project
+    function sendResponse(response) {
+    addUserMessage(response === 'yes' ? 'Yes' : 'No');
+    disableButtons();
+    showTypingIndicator();
+
+    fetch('http://127.0.0.1:5000/answer', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+        symptom: currentSymptom,
+        response: response
+    })
+})
+
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        hideTypingIndicator();
+        if (data.error) {
+            throw new Error(data.error);
+        } else if (data.question) {
+            currentSymptom = data.question;
+            const displaySymptom = currentSymptom.replace(/_/g, ' ');
+            addBotMessage(`Do you observe: ${displaySymptom}?`);
+            enableButtons();
+        } else if (data.diagnosis) {
+            addDiagnosisMessage(`Diagnosis: ${data.diagnosis}`);
+            addAdviceMessage(`Treatment: ${data.advice}`);
+            showRestartButton();
+        }
+    })
+    .catch(error => {
+        hideTypingIndicator();
+        addBotMessage(`Error: ${error.message}`);
+        console.error('Error during request:', error);
+        enableButtons();
+    });
+}
+
+    
+function sendSymptoms(symptoms) {
+    fetch('http://127.0.0.1:5000/diagnose', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ symptoms: symptoms })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.diagnosis) {
+            addDiagnosisMessage(`Diagnosis: ${data.diagnosis}`);
+            addAdviceMessage(`Treatment: ${data.advice}`);
+        } else {
+            addBotMessage('No diagnosis could be made.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        addBotMessage('An error occurred while diagnosing.');
+    });
+}
+
+    
+    
+
+
+            function addBotMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                messageDiv.textContent = text;
+                chatOutput.appendChild(messageDiv);
+                chatOutput.scrollTop = chatOutput.scrollHeight;
+            }
+
+            function addUserMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.textContent = text;
+                chatOutput.appendChild(messageDiv);
+                chatOutput.scrollTop = chatOutput.scrollHeight;
+            }
+
+            function addDiagnosisMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message diagnosis-message';
+                messageDiv.textContent = text;
+                chatOutput.appendChild(messageDiv);
+                chatOutput.scrollTop = chatOutput.scrollHeight;
+            }
+
+            function addAdviceMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message advice-message';
+                messageDiv.textContent = text;
+                chatOutput.appendChild(messageDiv);
+                chatOutput.scrollTop = chatOutput.scrollHeight;
+            }
+
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.innerHTML = '<span></span><span></span><span></span>';
+                typingDiv.id = 'typing-indicator';
+                chatOutput.appendChild(typingDiv);
+                chatOutput.scrollTop = chatOutput.scrollHeight;
+            }
+
+            function hideTypingIndicator() {
+                const typingDiv = document.getElementById('typing-indicator');
+                if (typingDiv) typingDiv.remove();
+            }
+
+            function enableButtons() {
+                yesButton.disabled = false;
+                noButton.disabled = false;
+            }
+
+            function disableButtons() {
+                yesButton.disabled = true;
+                noButton.disabled = true;
+            }
+
+            function showRestartButton() {
+    answerForm.style.display = 'none';
+    const restartBtn = document.createElement('button');
+    restartBtn.className = 'restart-btn';
+    restartBtn.textContent = 'Start New Diagnosis';
+    restartBtn.addEventListener('click', () => {
+        fetch('http://127.0.0.1:5000/reset')
+            .then(() => location.reload())
+            .catch(error => {
+                console.error('Reset error:', error);
+                location.reload(); // Reload anyway
+            });
+    });
+    document.querySelector('.input-area').appendChild(restartBtn);
+}
+        });
+    </script>
+</body>
+</html>
